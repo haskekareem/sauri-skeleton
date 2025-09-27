@@ -1,0 +1,29 @@
+{{extends "/layouts/base.jet"}}
+
+
+{{block browserTitle()}}
+
+{{end}}
+
+
+{{block css()}}
+
+
+{{end}}
+
+{{block pageContent()}}
+
+            <div class="col-md-8 offset-md-2">
+                    <h1>this is the home page from jet template</h1>
+                    {{if .IsUserAuthenticated}}
+                    <small> User Authenticated <a href="users/logout"> Logout </a> </small>
+                    {{end}}
+            </div>
+
+{{end}}
+
+
+{{block js()}}
+
+
+{{end}}

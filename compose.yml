@@ -1,0 +1,36 @@
+
+services:
+  #  start Postgres, and ensure that data is stored to a mounted volume
+  postgres:
+    image: 'postgres:latest'
+    ports:
+      - '5432:5432'
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: passdeeni
+      POSTGRES_DB: sauri
+    volumes:
+      - ./storage/docker/postgresql/:/var/lib/postgresql/data/
+
+  #  start Redis, and ensure that data is stored to a mounted volume
+  redis:
+    image: 'redis:latest'
+    ports:
+      - '6379:6379'
+    restart: always
+    volumes:
+      - ./storage/docker/redis/:/data/
+  #start MariaDB, and ensure that data is stored to a mounted volume
+  mariadb:
+    image: 'mariadb'
+    ports:
+      - '3306:3306'
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: passdeeni
+      MARIADB_DB: gudu
+      MARIADB_USER: mariadb
+      MARIADB_PASSWORD: password
+    volumes:
+      - ./storage/docker/mariadb/:/docker-entrypoint-initdb.d
